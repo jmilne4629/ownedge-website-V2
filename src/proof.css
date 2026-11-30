@@ -1,0 +1,29 @@
+/* Product-first art direction. No stylised athlete or fabricated performance graphs. */
+.hero-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;min-height:660px;padding:65px 0 80px}
+.hero-editorial h1{white-space:normal;font-size:clamp(68px,8.6vw,122px);line-height:.91;margin:24px 0 25px;letter-spacing:.005em}
+.hero-editorial h1 em{font-size:1em;letter-spacing:.005em}
+.performance-hero{background:radial-gradient(ellipse at 81% 48%,#251c0b 0%,#0a0a0a 42%,#000 74%)}
+.hero-description{max-width:520px;font-size:18px}
+.official-brand{display:flex;align-items:center;max-width:180px;height:52px}
+.official-brand img{display:block;max-width:180px;max-height:52px;width:100%;height:auto;object-fit:contain;object-position:left center}
+.preview-brand .preview-logo{max-width:98px;max-height:30px;width:auto;height:auto;object-fit:contain}
+.proof-brand{height:34px;max-width:125px;display:flex;align-items:center}.proof-brand img{max-width:125px;max-height:34px;object-fit:contain}
+.product-proof{position:relative;min-width:0;min-height:520px;display:flex;align-items:center;justify-content:center;padding:24px 24px 48px;isolation:isolate}
+.proof-light{position:absolute;inset:4% 0;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at center,#ffc10728 0%,transparent 68%)}
+.proof-shell{width:76%;min-width:285px;max-width:400px;position:relative;margin-left:-12%;border:1px solid #8a743f;border-radius:24px;padding:9px;background:#22201b;box-shadow:0 24px 70px #000c,0 0 60px #ffc10710;transform:rotate(-4deg)}
+.proof-top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#080808;border-radius:16px 16px 0 0;padding:13px 15px;border-bottom:1px solid #272727}
+.proof-pill{font:9px monospace;letter-spacing:.04em;color:#b3b3b3;border:1px solid #444;padding:5px 6px;white-space:nowrap}
+.proof-content{padding:20px 15px 13px;background:#080808;border-radius:0 0 16px 16px;display:grid;gap:18px}
+.proof-heading{display:flex;flex-direction:column;gap:15px}.proof-heading h2{font-family:var(--heading);font-size:49px;line-height:.9;font-weight:400;letter-spacing:.02em;margin:0}
+.proof-heading .eyebrow{font-size:9px;margin-bottom:8px}.proof-week{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.proof-week span{border:1px solid #333;background:#141414;padding:8px;font:10px monospace;text-align:center;color:#b3b3b3;border-radius:5px}.proof-week span:first-child{background:#ffc107;color:#000;border-color:#ffc107;font-weight:bold}
+.proof-session{border:1px solid #42351b;background:#141414;border-radius:10px;padding:15px}
+.proof-session-top{display:flex;justify-content:space-between;gap:8px;font:9px monospace;color:#b3b3b3;letter-spacing:.08em}.proof-gold{color:#ffc107}
+.proof-session h3{font-size:21px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.02em}.proof-session>p{font-size:12px;margin:0 0 14px;color:#b3b3b3}
+.proof-exercise{display:flex;gap:9px;align-items:center;border-top:1px solid #303030;padding:10px 0}.proof-exercise>div{flex:1;min-width:0}.proof-exercise b,.proof-exercise small{display:block;font-size:11px;line-height:1.5}.proof-exercise small{color:#b3b3b3;font-size:10px}.proof-exercise>span:last-child{font:8px monospace;color:#a5a5a5}.exercise-icon{width:25px;height:25px;border-radius:4px;display:grid;place-items:center;font:10px monospace;color:#ffc107;background:#302411}
+.proof-bottom{display:flex;justify-content:space-between;color:#b3b3b3;font:9px monospace;letter-spacing:.1em;padding:8px 0 4px}.proof-bottom span:first-child{color:#ffc107}
+.proof-coach{position:absolute;right:0;bottom:68px;width:51%;max-width:265px;border:1px solid #765c26;border-radius:10px;padding:17px;background:linear-gradient(135deg,#251e10,#151515 56%);box-shadow:0 14px 42px #000c;z-index:2}
+.proof-coach-title{display:flex;align-items:center;gap:10px}.edge-symbol{font-size:24px;color:#ffc107}.proof-coach-title strong,.proof-coach-title small{display:block;line-height:1.4}.proof-coach-title small{font:8px monospace;color:#b3b3b3;margin-top:4px}.proof-question{font-size:12px;font-weight:650;margin:14px 0 10px;color:#fff}.proof-coach p{font-size:12px;color:#d2d2d2;line-height:1.5;margin:0 0 13px}.proof-coach a{font-size:11px;color:#ffc107;font-weight:700}.proof-caption{position:absolute;bottom:15px;right:0;font-size:10px;color:#b3b3b3;margin:0;text-align:right}
+@media(min-width:1001px){.product-proof{animation:proof-enter .7s ease-out both}@keyframes proof-enter{from{opacity:.35;transform:translateY(15px)}to{opacity:1;transform:none}}}
+@media(max-width:1000px){.hero-stage{gap:16px;min-height:600px}.hero-editorial h1{font-size:clamp(65px,9vw,105px)}.product-proof{padding:12px 8px 38px;min-height:500px}.proof-shell{min-width:250px;width:78%;margin-left:-5%}.proof-coach{width:55%;bottom:40px;padding:13px}.proof-heading h2{font-size:39px}.proof-caption{bottom:0}}
+@media(max-width:700px){.hero-stage{grid-template-columns:1fr;min-height:0;padding:42px 0 55px;gap:20px}.hero-editorial h1{font-size:clamp(68px,16vw,115px);margin:20px 0}.hero-description{font-size:16px}.product-proof{min-height:460px;max-width:420px;width:100%;margin:auto;padding:8px 10px 42px}.proof-shell{width:76%;min-width:228px;margin-left:-9%;transform:rotate(-3deg)}.proof-coach{width:53%;bottom:55px}.proof-heading h2{font-size:39px}.proof-caption{bottom:14px;right:0}.official-brand{max-width:145px;height:43px}.official-brand img{max-width:145px;max-height:43px}.preview-brand .preview-logo{max-width:85px}}
+@media(prefers-reduced-motion:reduce){.product-proof{animation:none!important}}

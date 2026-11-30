@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compareCost} from '../src/value.mjs';
+test('comparison uses exact pence and stated assumptions',()=>{assert.deepEqual(compareCost(40,4),{coachingPence:16000,membershipPence:999,differencePence:15001});assert.equal(compareCost(15,1).differencePence,501);assert.equal(compareCost(100,12).coachingPence,120000);for(const args of [[0,4],[40,0],[40,13],[40.5,4]])assert.throws(()=>compareCost(...args));});
