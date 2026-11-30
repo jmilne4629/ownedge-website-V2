@@ -62,6 +62,7 @@ export function billingService(db,stripe,cfg){
    const existing=sessions.data[0];
    if(existing){
     if(existing.metadata?.plan!==plan||!existing.url)throw new BillingError(409,'Finish or expire the existing checkout before changing plan');
+    await fenced(tx=>tx.update(ref,{checkoutAttempt:FieldValue.delete()}));
     return {url:existing.url};
    }
    // Record an attempt before the remote action; retry same key after ambiguity.
@@ -87,9 +88,9 @@ export function billingService(db,stripe,cfg){
   });
  }
  async function status(uid){
-  const s=await entitlement(uid).get(),v=s.data();
+  const [s,a]=await Promise.all([entitlement(uid).get(),account(uid).get()]),v=s.data();
   const active=Boolean(v?.active===true&&Number.isSafeInteger(v.validUntilMs)&&v.validUntilMs>Date.now());
-  return {mode:'test',active,plan:active?v.plan:null,validUntilMs:active?v.validUntilMs:null,cancelAtPeriodEnd:active&&v.cancelAtPeriodEnd===true,observedAtMs:v?.observedAtMs??null,conflict:v?.conflict===true};
+  return {mode:'test',hasBillingAccount:Boolean(a.get('customerId')),active,plan:active?v.plan:null,validUntilMs:active?v.validUntilMs:null,cancelAtPeriodEnd:active&&v.cancelAtPeriodEnd===true,observedAtMs:v?.observedAtMs??null,conflict:v?.conflict===true};
  }
  async function webhook(event){
   if(event.livemode!==false||!EVENTS.has(event.type))return {ignored:true};
