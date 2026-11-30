@@ -5,7 +5,10 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
   await page.evaluate(()=>document.fonts.ready);
-  await expect(page.locator('h1')).toContainText('NOT GUESSWORK');
+  await expect(page.locator('.official-brand img').first()).toBeVisible();
+  expect(await page.locator('.official-brand img').first().evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+  await expect(page.locator('.product-proof')).toBeVisible();
+  await expect(page.locator('h1')).toContainText('BUILT AROUND YOU');
   await expect(page.locator('#demo-count')).toHaveText('3 SESSIONS');
   await page.getByRole('button',{name:'Speed & agility'}).click();
   await expect(page.locator('#demo-goal')).toHaveText('Speed & agility');
