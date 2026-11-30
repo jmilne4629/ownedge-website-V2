@@ -6,3 +6,56 @@
 
 /* OwnEdge app theme alignment: black, white and the canonical amber-gold accent. */
 :root{--gold-soft:#ffb300;--gold-muted:#6b5b2e;--surface-alt:#101010}
+
+/* Launch UI free hero/frame/glow/CTA port; original OwnEdge content and tokens.
+   Upstream attribution: third_party/launch-ui/LICENSE.md. */
+:root{--heading:"Bebas Neue","Arial Narrow",Impact,sans-serif}
+.hero h1,.section-intro h2,.final-cta h2,.preview-side h2{font-family:var(--heading);font-weight:400;letter-spacing:.012em}
+.brand{font-family:var(--heading);font-size:30px;letter-spacing:.045em;font-weight:400}.brand .light{font-weight:400}
+.header{position:relative;z-index:2;min-height:76px;border-bottom-color:#242424}
+.launch-hero{display:flex;flex-direction:column;gap:0;padding:88px 0 0;min-height:0;text-align:center}
+.launch-hero .hero-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%}
+.hero-kicker{border:1px solid #353029;border-radius:999px;padding:7px 15px;background:#14120d;font-size:10px;letter-spacing:.14em}
+.launch-hero h1{font-size:clamp(76px,12vw,166px);line-height:.82;margin:24px 0 20px;max-width:1000px}
+.launch-hero .lead{max-width:680px;margin:9px auto 0}
+.launch-hero .buttons{justify-content:center;margin:28px 0 10px}.launch-hero .note{margin:10px 0 0}
+.glow-button{background:#111111;border-color:#55504a;box-shadow:inset 0 1px 0 #ffffff12}
+.glow-button:hover{border-color:var(--accent)}
+.launch-showcase{position:relative;width:100%;padding-top:68px;margin-top:6px;isolation:isolate}
+.launch-glow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.launch-glow>div{position:absolute;left:50%;transform:translateX(-50%) scale(1.7);width:68%;height:260px;top:52px;border-radius:50%;background:radial-gradient(ellipse,#ffc10740 0%,#ffc10715 30%,transparent 68%)}
+.launch-glow>div+div{width:42%;height:170px;top:90px;background:radial-gradient(ellipse,#ffb30032 0%,transparent 65%);transform:translateX(-50%) scale(2)}
+.launch-frame{position:relative;z-index:1;overflow:hidden;border-radius:20px;padding:8px;background:#ffffff0e;border:1px solid #ffffff21;box-shadow:0 25px 90px #0009}
+.launch-mockup{position:relative;overflow:hidden;border:1px solid #37332a;background:#101010;border-radius:13px;text-align:left;box-shadow:0 15px 45px #0008}
+.preview-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 22px;border-bottom:1px solid #2c2c2c;background:#121212;flex-wrap:wrap}
+.preview-brand{display:flex;align-items:center;gap:8px;font-family:var(--heading);font-size:23px;letter-spacing:.04em}.preview-brand span{font:10px system-ui;color:#b3b3b3;letter-spacing:.08em}
+.preview-label{font:10px system-ui;color:#b3b3b3;letter-spacing:.1em;font-weight:700}
+.preview-body{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.6fr);min-height:370px}
+.preview-side{padding:28px;border-right:1px solid #2c2c2c;background:linear-gradient(145deg,#18140d,#101010 65%)}
+.preview-side h2{font-size:56px;line-height:.93;margin:10px 0}.preview-side h2 em,.final-cta h2 em{font-style:normal;color:var(--accent)}
+.preview-side>p:not(.eyebrow){color:var(--muted);font-size:14px;margin:0 0 20px}
+.scenario-choices{border:0;margin:0;padding:0;min-width:0;display:grid;gap:7px}
+.scenario-choices legend{font-size:12px;color:#b3b3b3;padding:0 0 8px}
+.scenario{display:flex;gap:10px;align-items:center;padding:10px 12px;text-align:left;background:#191919;border:1px solid #3a3a3a;border-radius:5px;color:#fff;font-size:13px;font-weight:650}
+.scenario span{font:11px monospace;color:#b3b3b3}.scenario[aria-pressed=true]{border-color:#ffc107;background:#2c2210}.scenario[aria-pressed=true] span{color:#ffc107}
+.schedule-toggle{display:flex;gap:9px;align-items:center;font-size:12px;color:#b3b3b3;margin-top:17px;cursor:pointer}.schedule-toggle input{accent-color:var(--accent);width:17px;height:17px}
+.preview-plan{padding:30px;display:flex;flex-direction:column;gap:20px}
+.preview-plan-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.preview-plan-head h3{margin:0;font-family:var(--heading);font-size:34px;font-weight:400;letter-spacing:.02em;line-height:1}.preview-plan-head .eyebrow{margin-bottom:6px}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px}
+.week>div{display:flex;flex-direction:column;min-height:112px;padding:13px;gap:5px;background:#1a1a1a;border:1px solid #39352d;border-top:2px solid #ffc107;border-radius:6px}
+.week span{font:11px monospace;color:var(--accent)}.week b{font-size:14px;line-height:1.3}.week small{margin-top:auto;color:#b3b3b3;font-size:11px}
+.preview-coach{display:flex;align-items:flex-start;gap:13px;padding:20px;border:1px solid #4b3d1e;border-radius:8px;background:linear-gradient(125deg,#20190d,#141414 75%)}
+.coach-icon{color:var(--accent);font-size:26px;line-height:1.2}.preview-coach p{font-size:14px;color:#ededed;margin:7px 0 0}
+.preview-disclaimer{font-size:11px;color:#b3b3b3;line-height:1.45;margin:auto 0 0}
+.pillars{margin-top:28px}.pillar-row{justify-content:center;gap:clamp(14px,3vw,42px)}
+.section-intro h2{font-size:clamp(52px,7vw,96px);line-height:.95}
+.science{padding-top:30px}.science-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.science-grid article{border:1px solid #353535;background:#141414;padding:28px;border-radius:9px;min-width:0}
+.science-main{grid-row:span 2;background:radial-gradient(ellipse at 90% 5%,#35260e,transparent 70%),#141414!important}
+.science-grid h3{font-size:24px;margin:12px 0 5px;letter-spacing:-.035em}.science-grid p{color:#b3b3b3;margin:8px 0 16px}
+.science-main details{border-top:1px solid #3b3529;margin-top:20px;padding-top:16px}.science-main summary{color:#ffc107;cursor:pointer;font-weight:650}
+.final-cta{position:relative;isolation:isolate;overflow:hidden;border:1px solid #39342a;background:#0d0d0d;border-radius:12px;margin-bottom:60px;padding:65px 24px;text-align:center}
+.final-cta .launch-glow{transform:translateY(35%)}.final-cta .launch-glow>div{top:0}.cta-content{position:relative;z-index:1}
+.final-cta h2{font-size:clamp(48px,7vw,96px);line-height:.95;margin:12px 0 17px}.final-cta p:not(.eyebrow){color:#b3b3b3;margin:0 0 25px}
+@media(max-width:1000px){.launch-hero{padding-top:64px}.preview-body{grid-template-columns:minmax(190px,.85fr) minmax(0,1.5fr)}.preview-side,.preview-plan{padding:20px}.preview-side h2{font-size:48px}.launch-showcase{padding-top:45px}}
+@media(max-width:700px){.header nav{overflow-x:auto;justify-content:flex-start;gap:17px;white-space:nowrap}.launch-hero{padding:48px 0 0}.launch-hero h1{font-size:clamp(65px,16vw,112px);line-height:.86}.hero-kicker{font-size:9px}.launch-showcase{padding-top:35px}.launch-frame{padding:5px;border-radius:12px}.launch-mockup{border-radius:8px}.preview-top{padding:10px 12px}.preview-brand{font-size:19px}.preview-brand span{display:none}.preview-body{grid-template-columns:1fr}.preview-side{border-right:0;border-bottom:1px solid #333;padding:18px}.preview-side h2{font-size:43px}.preview-plan{padding:18px;gap:15px}.preview-plan-head h3{font-size:27px}.week{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}.week>div{padding:9px;min-height:88px}.week b{font-size:12px}.preview-coach{padding:13px}.preview-coach p{font-size:13px}.science-grid{grid-template-columns:1fr}.science-main{grid-row:auto}.science-grid article{padding:20px}.section-intro h2{font-size:56px}.final-cta{padding:40px 18px;margin-bottom:35px}.final-cta h2{font-size:51px}}
