@@ -60,3 +60,18 @@
 #early-access .cta-content p{font-size:18px;line-height:1.65;margin:0 auto 22px;max-width:600px}
 .early-access-status{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#ffc107}.compare-hint{display:none;font-size:13px;color:var(--muted);margin:0 0 8px}
 @media(max-width:700px){#early-access .cta-content p{font-size:16px}.header .btn.small{font-size:13px;padding:10px 12px}.header nav{justify-content:space-between;gap:13px}.compare-scroll:focus-visible{outline-offset:3px}.compare-hint{display:block}}
+
+/* The consent form is deliberately separate from the optional account UI. */
+.early-access-form{display:grid;gap:12px;width:min(100%,510px);margin:28px auto 0;padding:26px;text-align:left;background:#141414;border:1px solid #494235;border-radius:10px}
+.early-access-form h3{font-size:26px;line-height:1.2;margin:0 0 9px;color:var(--ink)}
+.early-access-form label{font-size:15px;font-weight:650;color:var(--ink)}
+.early-access-form input[type=email]{display:block;width:100%;min-width:0;background:#0b0b0b;border:1px solid #777;border-radius:5px;color:var(--ink);padding:12px 14px;min-height:48px}
+.early-access-check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.early-access-check input{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:var(--accent)}
+.early-access-form .btn{margin-top:8px;width:100%;min-height:52px}
+#early-access .cta-content .early-access-note{font-size:13px;line-height:1.55;margin:0;color:var(--muted)}
+.early-access-note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.field-error,.form-error{color:#ffb5a8;font-size:14px;line-height:1.45}
+.form-error{border:1px solid #ca6f61;background:#271616;padding:12px;border-radius:5px}
+.early-access-form [aria-invalid=true]{outline:2px solid #ffb5a8;outline-offset:2px}
+@media(max-width:700px){.early-access-form{padding:18px;gap:12px}.early-access-form h3{font-size:23px}}
