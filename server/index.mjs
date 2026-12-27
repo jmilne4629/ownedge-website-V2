@@ -6,6 +6,8 @@ import {getFirestore} from 'firebase-admin/firestore';
 import {fileURLToPath} from 'node:url';
 import {config,validUid} from './policy.mjs';
 import {billingService,BillingError} from './billing.mjs';
+import {createEarlyAccessRouter} from './early-access.mjs';
+import {setupEarlyAccess} from './early-access-store.mjs';
 
 const cfg=config(process.env);
 const app=express();
@@ -33,6 +35,7 @@ app.post('/api/stripe/webhook',express.raw({type:'application/json',limit:'256kb
  try{await billing.webhook(event);return res.json({received:true});}
  catch(e){console.error('Webhook processing failed',e.name);return res.sendStatus(503);}
 });
+app.use('/api/early-access',createEarlyAccessRouter(setupEarlyAccess(process.env)));
 app.use(express.json({limit:'4kb'}));
 app.get('/api/config',(_req,res)=>res.json(cfg.enabled?{enabled:true,mode:'test',firebase:cfg.publicConfig,google:cfg.google,apple:cfg.apple}:{enabled:false,mode:'preview'}));
 async function requireAccount(req,res,next){

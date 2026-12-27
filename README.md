@@ -16,7 +16,10 @@ Open http://127.0.0.1:8080. By default this is a marketing preview; account and 
 are disabled and the entire Account section and navigation links remain hidden
 unless the server confirms test billing is enabled. No API keys or AI tokens are
 required to preview. The visual product interface is illustrative, not an app
-screenshot. Early access sign-up is an opening-soon placeholder until Task 4.
+screenshot. Early access sign-up defaults to an opening-soon message. See
+[Early access](docs/EARLY_ACCESS.md) for local memory preview and the future separate
+website-only Firestore project, private export and deletion tools. No live project
+exists as part of this task. The privacy link is completed in Task 5.
 
 The transparent, lossless WebP logo is included in `public/ownedge-logo.webp`.
 The build and development server do not download assets from the old website
@@ -26,7 +29,8 @@ than regenerating the lockfile for routine builds.
 ## Checks
 
 Stop the manual preview before running browser tests (they start a separate server
-on port 8080 with billing explicitly disabled):
+on ports 8080 and 8081 with billing explicitly disabled; the second uses
+in-memory early access storage):
 
     npx playwright install chromium
     npm run test:browser

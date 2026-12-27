@@ -29,6 +29,7 @@ remaining findings are the chain stemming from UUID buffer bounds checking
 The audit suggests a Firebase Admin major upgrade for the full chain; that
 would affect the staging billing integration. Do not run a forced major
 upgrade without lifecycle regression tests. The site defaults to disabled
-billing, and the server does not initialize Firebase Admin until test billing
-is explicitly enabled. Review the remaining findings before enabling billing
-or connecting live services. No live Stripe or Firebase tests were run.
+billing. The server initializes the billing Firebase Admin instance only when
+test billing is explicitly enabled; early access has an independent website-only
+instance, disabled by default. Review the remaining findings before enabling
+billing or connecting live services. No live Stripe or Firebase tests were run.

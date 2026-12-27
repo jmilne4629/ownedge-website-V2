@@ -1,0 +1,51 @@
+import {test,expect} from '@playwright/test';
+const memory='http://127.0.0.1:8081';
+for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+ test('early access form and consent '+viewport.width,async({page})=>{
+  await page.setViewportSize(viewport);
+  await page.goto(memory+'/#early-access');
+  const form=page.getByRole('form',{name:'Join the early access list'});
+  await expect(form).toBeVisible();
+  await page.evaluate(()=>document.fonts.ready);
+  await page.locator('#early-access').scrollIntoViewIfNeeded();
+  await expect(page.getByLabel("I'm 16 or over")).not.toBeChecked();
+  await expect(page.getByLabel("I agree to receive emails about OwnEdge's launch.")).not.toBeChecked();
+  await expect(page.getByRole('link',{name:'Privacy notice'})).toHaveAttribute('href','/privacy');
+  await expect(page.getByText('Under 16? Ask a parent or guardian to sign up for you.')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+  await page.screenshot({path:'visual-checks/ownedge-early-access-'+viewport.width+'.png',animations:'disabled'});
+  await form.getByLabel('Email address').focus();
+  await page.keyboard.press('Tab');await expect(page.getByLabel("I'm 16 or over")).toBeFocused();
+  await page.keyboard.press('Tab');await expect(page.getByLabel("I agree to receive emails about OwnEdge's launch.")).toBeFocused();
+  await page.keyboard.press('Tab');await expect(form.getByRole('button')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Enter a valid email address.')).toBeVisible();
+  await expect(form.getByLabel('Email address')).toBeFocused();
+  await form.getByLabel('Email address').fill('screen-'+viewport.width+'@example.invalid');
+  await form.getByRole('button').click();
+  await expect(page.getByText('Confirm that you are 16 or over.')).toBeVisible();
+  await expect(page.getByText('Agree to receive launch emails to join the list.')).toBeVisible();
+  await page.getByLabel("I'm 16 or over").check();
+  await page.getByLabel("I agree to receive emails about OwnEdge's launch.").check();
+  await form.getByRole('button').click();
+  await expect(page.getByText('Thanks for joining the early access list.')).toBeVisible();
+  await expect(form).toBeHidden();
+  await expect(page.locator('#early-access-success')).toBeFocused();
+ });
+}
+test('storage disabled or failing keeps an accessible fallback',async({page})=>{
+ await page.goto('/');
+ await expect(page.getByText('Sign-up is opening soon.',{exact:true})).toBeVisible();
+ await expect(page.locator('#early-access-form')).toBeHidden();
+ await page.goto(memory);
+ const form=page.locator('#early-access-form');
+ await expect(form).toBeVisible();
+ await page.route('**/api/early-access',route=>route.fulfill({status:503,json:{ok:false,error:'unavailable'}}));
+ await form.getByLabel('Email address').fill('failure@example.invalid');
+ await page.getByLabel("I'm 16 or over").check();
+ await page.getByLabel("I agree to receive emails about OwnEdge's launch.").check();
+ await form.getByRole('button').click();
+ await expect(form.getByRole('alert')).toContainText('Sign-up is temporarily unavailable.');
+ await expect(form.getByRole('alert')).toBeFocused();
+ await expect(form.getByRole('button')).toBeEnabled();
+});
