@@ -6,7 +6,11 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   await page.goto('/');
   await page.evaluate(()=>document.fonts.ready);
   await expect(page.locator('.official-brand img').first()).toBeVisible();
-  expect(await page.locator('.official-brand img').first().evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+  const logos=page.locator('img[src="/ownedge-logo.webp"]');
+  await expect(logos).toHaveCount(4);
+  for(const logo of await logos.all()){
+   await expect.poll(()=>logo.evaluate(img=>img.complete&&img.naturalWidth===512&&img.naturalHeight===512)).toBe(true);
+  }
   await expect(page.locator('.product-proof')).toBeVisible();
   await expect(page.locator('h1')).toContainText('BUILT AROUND YOU');
   await expect(page.locator('#demo-count')).toHaveText('3 SESSIONS');
@@ -26,3 +30,13 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   await page.screenshot({path:'visual-checks/ownedge-'+viewport.width+'.png',fullPage:true,animations:'disabled'});
  });
 }
+
+test('billing endpoints are disabled in the default preview',async({request})=>{
+ const config=await request.get('/api/config');
+ expect(config.ok()).toBe(true);
+ expect(await config.json()).toEqual({enabled:false,mode:'preview'});
+ expect((await request.get('/api/subscription')).status()).toBe(503);
+ expect((await request.post('/api/checkout',{data:{plan:'monthly'}})).status()).toBe(503);
+ expect((await request.post('/api/portal',{data:{}})).status()).toBe(503);
+ expect((await request.post('/api/stripe/webhook',{data:{}})).status()).toBe(503);
+});

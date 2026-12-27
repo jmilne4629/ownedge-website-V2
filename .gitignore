@@ -6,6 +6,5 @@ dist/
 *.log
 .DS_Store
 
-/public/ownedge-logo.png
 /visual-checks/
 /test-results/

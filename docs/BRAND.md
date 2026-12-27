@@ -14,4 +14,4 @@ Aligned to the app's central design tokens.
 
 Gold is reserved for key actions, accents and emphasis; use black text on solid gold buttons. Neutral grey separates content surfaces. Additional brown-gold shades are website-specific decorative derivatives, not new core app tokens.
 
-The current website mark and illustrated product UI remain provisional. Actual brand artwork and screenshot assets require a separate review. No payment or account logic changed in this revision.
+The website uses the actual public OwnEdge logo, stored locally as a transparent, lossless 512 × 512 WebP (77,164 bytes). It is a resized copy of the original public asset, not a redesign. The illustrated product UI remains provisional until real screenshots are approved. No payment or account logic changed in this revision.
