@@ -30,8 +30,12 @@ test('football-first launch copy has no obsolete plan sales UI and links resolve
  assert.match(html,/YOUR TRAINING\.<br><em>BUILT AROUND YOU\./);
  assert.match(html,/Get a free personalised training programme built around your position/);
  assert.match(html,/<summary>What is free\?<\/summary>/);
- assert.match(html,/Your personalised training programme is free\. Full app access is not included/);
- assert.match(html,/<em>Your free programme\.<\/em>/);
+ assert.match(html,/Your personalised training programme is free, whether or not you join the early access list\. Full app access is not included/);
+ assert.match(html,/<em>Get launch updates\.<\/em>/);
+ const signup=html.match(/<section id="early-access"[^>]*>[\s\S]*?<\/section>/)?.[0]??'';
+ assert.match(signup,/Join the early access list for emails about the launch/);
+ assert.doesNotMatch(signup,/free (?:personalised |training )?programme|free offer|free of charge/i);
+ assert.match(html,/Your programme is free; full app access is separate\./);
  assert.doesNotMatch(html,/free at launch|free when it launches|OwnEdge (?:is|will be) free/i);
  assert.match(html,/Sign-up is opening soon\./);
  assert.doesNotMatch(html,/£|\bGBP\b|price-card|#pricing|coach-rate|data-plan|membership|free trial|EdgeAI/i);
