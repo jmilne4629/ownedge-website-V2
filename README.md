@@ -1,6 +1,6 @@
 # OwnEdge Website V2
 
-Marketing and subscription-preview website. No live sales or real charges enabled.
+Football-first marketing preview. OwnEdge offers a free personalised training programme, not free full app access. The programme is the standard product offer, not an incentive for joining the separate early access mailing list. Paid access terms are undecided. No live sales or real charges enabled.
 Public product copy and generic integration contract only; do not commit credentials.
 
 ## Preview
@@ -13,9 +13,10 @@ Use Node 22 (the CI version) and npm. From a fresh checkout:
     npm start
 
 Open http://127.0.0.1:8080. By default this is a marketing preview; account and billing
-are disabled. No API keys or AI tokens are required to preview. The visual product
-interface is illustrative, not an app screenshot. Prices are proposals only and
-must not be treated as launch pricing.
+are disabled and the entire Account section and navigation links remain hidden
+unless the server confirms test billing is enabled. No API keys or AI tokens are
+required to preview. The visual product interface is illustrative, not an app
+screenshot. Early access sign-up is an opening-soon placeholder until Task 4.
 
 The transparent, lossless WebP logo is included in `public/ownedge-logo.webp`.
 The build and development server do not download assets from the old website
@@ -32,7 +33,7 @@ on port 8080 with billing explicitly disabled):
     npm audit
 
 The browser tests exercise the preview at desktop and phone sizes and save
-screenshots in `visual-checks/`. CI uses a Playwright-managed browser. To use a
+screenshots in `visual-checks/`; test-only account visibility and selection are also checked without contacting live payment or authentication services. CI uses a Playwright-managed browser. To use a
 locally installed compatible Chromium instead, set
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its executable path.
 See [dependency audit notes](docs/DEPENDENCY_AUDIT.md) for the current findings
@@ -47,8 +48,8 @@ Do not turn on production charging by removing safety checks.
 
 ## Release gate
 
-Review copy and brand, legal/renewal/tax terms, actual app capability and approved
-pricing. Implement and test the app's server-side entitlement consumer and compliant
+Review copy, brand, real app screenshots, legal terms and actual app capability.
+Before a later paid plan, agree its contents, price, renewal and tax terms. Implement and test the app's server-side entitlement consumer and compliant
 mobile purchase channels before enabling a paid plan. Complete end-to-end Stripe
 test-mode lifecycle and security review. Review dependency audit results. Verify
 deployment and monitoring. No claim of production readiness until all gates pass.
