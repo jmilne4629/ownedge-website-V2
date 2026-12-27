@@ -1,6 +1,6 @@
 # Subscription contract (test mode)
 
-The app will be free at launch. This is solely a legacy staging contract, not
+The free offer is a personalised training programme, not full app access. This is solely a legacy staging contract, not
 a paid-plan announcement or a live checkout. The website hides all account
 controls until the server explicitly confirms test billing is enabled.
 

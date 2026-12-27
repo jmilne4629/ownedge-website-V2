@@ -21,5 +21,4 @@ source, media, user information, or credentials are included in this repository.
 
 No claims are made about professional endorsement, injury prevention, medical
 benefits, guaranteed performance improvement, launch timing, future prices or
-unverified features. Free at launch, with any future paid plan communicated
-before it costs players money, is the founder's stated launch decision.
+unverified features. The founder clarified that only the personalised training programme is offered free of charge, not full app access. Paid access terms remain undecided; explain them before players commit.

@@ -28,7 +28,11 @@ test('staging checkout DOM contract retained and hidden until enabled',()=>{
 });
 test('football-first launch copy has no obsolete plan sales UI and links resolve',()=>{
  assert.match(html,/YOUR TRAINING\.<br><em>BUILT AROUND YOU\./);
- assert.match(html,/Free at launch\./);
+ assert.match(html,/Get a free personalised training programme built around your position/);
+ assert.match(html,/<summary>What is free\?<\/summary>/);
+ assert.match(html,/Your personalised training programme is free\. Full app access is not included/);
+ assert.match(html,/<em>Your free programme\.<\/em>/);
+ assert.doesNotMatch(html,/free at launch|free when it launches|OwnEdge (?:is|will be) free/i);
  assert.match(html,/Sign-up is opening soon\./);
  assert.doesNotMatch(html,/£|\bGBP\b|price-card|#pricing|coach-rate|data-plan|membership|free trial|EdgeAI/i);
  assert.doesNotMatch(html,/src="\/src\/performance\.js"/);
