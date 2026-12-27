@@ -4,18 +4,20 @@ import {getAuth,setPersistence,inMemoryPersistence,signInWithEmailAndPassword,cr
 const $=id=>document.getElementById(id);
 const show=(id,value)=>{$(id).hidden=!value;};
 const message=text=>{$('account-message').textContent=text;};
-let auth=null,selected='monthly',busy=false;
-const plans={monthly:'£9.99 monthly',annual:'£100 annually'};
-function choose(plan){
- if(!Object.hasOwn(plans,plan))return;
- selected=plan;
- document.querySelectorAll('.plan').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plan===plan)));
- $('checkout').textContent='Test checkout · '+plans[plan];
- if(!auth)message('Selected: '+plans[plan]+'. Preview only; payments are not available.');
- else if(!auth.currentUser)message('Selected: '+plans[plan]+'. Sign in with your test OwnEdge account.');
+let auth=null,busy=false;
+const plans={monthly:'Monthly test plan',annual:'Annual test plan'};
+const billingOnly=[...document.querySelectorAll('[data-billing-only]')];
+function showBilling(visible){for(const el of billingOnly)el.hidden=!visible;}
+function selectedPlan(){
+ const plan=$('test-plan').value;
+ if(!Object.hasOwn(plans,plan))throw new Error('Choose a test checkout plan.');
+ return plan;
 }
-document.querySelectorAll('.plan').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.plan);location.hash='account';}));
-choose(selected);
+function updateSelectedPlan(){
+ $('checkout').textContent='Test checkout · '+plans[selectedPlan()];
+}
+$('test-plan').addEventListener('change',updateSelectedPlan);
+updateSelectedPlan();
 async function request(path,method='GET',body){
  const user=auth?.currentUser;
  if(!user)throw new Error('Please sign in first.');
@@ -27,6 +29,7 @@ async function request(path,method='GET',body){
 }
 function updateButtons(){
  $('checkout').disabled=busy||!auth?.currentUser?.emailVerified;
+ $('test-plan').disabled=busy;
  for(const id of ['signup','reset','google','apple','refresh','portal','verify','signout'])$(id).disabled=busy;
 }
 async function action(fn,fallback='Something went wrong. Please check your details and try again.'){
@@ -58,14 +61,13 @@ async function start(){
   const r=await fetch('/api/config',{cache:'no-store'});
   if(!r.ok)throw new Error();
   const cfg=await r.json();
-  if(!cfg.enabled)return;
-  if(cfg.mode!=='test')throw new Error();
+  if(cfg.enabled!==true||cfg.mode!=='test')return;
   auth=getAuth(initializeApp(cfg.firebase));
   await setPersistence(auth,inMemoryPersistence);
   $('mode').textContent='STRIPE TEST MODE';
   show('auth-ui',true);
-  show('google',cfg.google);
-  show('apple',cfg.apple);
+  show('google',cfg.google===true);
+  show('apple',cfg.apple===true);
   message('Sign in using a dedicated staging OwnEdge account. Do not enter real payment details.');
   onAuthStateChanged(auth,user=>{
    show('auth-ui',!user);
@@ -73,8 +75,9 @@ async function start(){
    if(user){refresh().catch(()=>message('Unable to read account status. Try Refresh access.')).finally(updateButtons);}
    else{ $('identity').textContent=''; $('subscription').textContent=''; message('Sign in with your staging OwnEdge account.');updateButtons();}
   });
+  showBilling(true);
   if(new URLSearchParams(location.search).get('checkout')==='returned')message('Checkout returned. Sign in to check server-recorded test entitlement. Returning alone does not grant access.');
- }catch{auth=null;show('auth-ui',false);show('signed-in',false);message('Account services are not configured. No live checkout is available.');}
+ }catch{auth=null;showBilling(false);show('auth-ui',false);show('signed-in',false);message('Account services are not configured. No live checkout is available.');}
 }
 function credentials(){
  if(!$('auth-form').reportValidity())throw new Error('Enter a valid email and password.');
@@ -100,6 +103,6 @@ function redirect(url,host){
  if(u.protocol!=='https:'||u.hostname!==host||u.username||u.password||u.port)throw new Error('Unexpected checkout destination.');
  location.assign(u.href);
 }
-$('checkout').addEventListener('click',()=>action(async()=>redirect((await request('/api/checkout','POST',{plan:selected})).url,'checkout.stripe.com')));
+$('checkout').addEventListener('click',()=>action(async()=>redirect((await request('/api/checkout','POST',{plan:selectedPlan()})).url,'checkout.stripe.com')));
 $('portal').addEventListener('click',()=>action(async()=>redirect((await request('/api/portal','POST',{})).url,'billing.stripe.com')));
 start();

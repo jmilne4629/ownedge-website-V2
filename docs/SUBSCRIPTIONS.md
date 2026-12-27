@@ -1,5 +1,9 @@
 # Subscription contract (test mode)
 
+The app will be free at launch. This is solely a legacy staging contract, not
+a paid-plan announcement or a live checkout. The website hides all account
+controls until the server explicitly confirms test billing is enabled.
+
 A customer signs into the same Firebase identity provider as the staging app.
 The server verifies the Firebase ID token (including revoked token check and
 verified email), derives the UID, and selects the price from the server catalogue.
@@ -37,7 +41,8 @@ one channel's access with another. The app consumer is not included in this repo
    require provider setup and authorised domains. Use the same staging project
    as the app. Never link production users to this preview.
 2. In Stripe test mode configure two licensed recurring GBP prices matching the
-   proposed £9.99/month and £100/year; enable test customer portal (cancellation,
+   legacy test catalogue in server/policy.mjs (not future launch plans or prices);
+   enable test customer portal (cancellation,
    payment method updates; plan changes disabled until tested).
 3. Configure environment variables from .env.example privately. Set SITE_ORIGIN
    to the exact deployed HTTPS origin (or exact local loopback origin).
