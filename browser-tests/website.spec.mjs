@@ -30,15 +30,18 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
    await expect(page.locator('#early-access')).toBeInViewport();
   }
   await expect(page.getByText('Sign-up is opening soon.',{exact:true})).toBeVisible();
-  await expect(page.locator('#cta-title')).toHaveText('Your free programme.');
+  await expect(page.locator('#cta-title')).toHaveText('Get launch updates.');
   await expect(page.locator('.hero-description')).toContainText('free personalised training programme');
-  await expect(page.locator('#early-access .cta-content p').first()).toContainText('not full app access');
+  await expect(page.locator('.hero-footnote')).toContainText('Your programme is free; full app access is separate.');
+  await expect(page.locator('#early-access .cta-content p').first()).toContainText('emails about the launch');
+  await expect(page.locator('#early-access')).not.toContainText(/free programme|free offer|free of charge/i);
 
   await expect(page.locator('#questions details')).toHaveCount(5);
   for(const summary of await page.locator('#questions summary').all())await summary.click();
   const publicText=await page.locator('body').innerText();
   expect(publicText).not.toMatch(/£|GBP|\bprices?\b|membership|\btrial\b|EdgeAI|Choose annual|Choose monthly/i);
   expect(publicText).not.toMatch(/free at launch|free when it launches|OwnEdge (?:is|will be) free/i);
+  expect(publicText).toContain('whether or not you join the early access list');
   expect(publicText).toContain('Full app access is not included in the free offer.');
   expect(publicText).toContain('EdgeWise');
   expect(publicText).toContain('Apple Health');

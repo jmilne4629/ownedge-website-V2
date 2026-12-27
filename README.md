@@ -1,6 +1,6 @@
 # OwnEdge Website V2
 
-Football-first marketing preview. OwnEdge offers a free personalised training programme, not free full app access. Paid access terms are undecided. No live sales or real charges enabled.
+Football-first marketing preview. OwnEdge offers a free personalised training programme, not free full app access. The programme is the standard product offer, not an incentive for joining the separate early access mailing list. Paid access terms are undecided. No live sales or real charges enabled.
 Public product copy and generic integration contract only; do not commit credentials.
 
 ## Preview
