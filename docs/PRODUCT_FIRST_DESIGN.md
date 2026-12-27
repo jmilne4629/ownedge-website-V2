@@ -1,0 +1,7 @@
+# Product-first visual correction
+
+Removed the decorative vector runner from the website hero. The new visual direction is product-first: oversized, readable Bebas Neue value proposition, restrained black/gold palette, an original product concept based on the app's planner/logging/EdgeAI capabilities and clearer customer benefit. No invented performance figures, testimonial or claim of live app screenshots.
+
+The actual OwnEdge logo is already publicly available in the original website repository. The website now vendors a transparent, 512 × 512 lossless WebP (77,164 bytes) in `public/ownedge-logo.webp`, optimized from the original revision-pinned PNG at commit `3800c9e23a47f854480f6d3751feb646fa97eba4` of Ownedge-Website (original Git blob SHA `2d9e9008efd02a98233fa013bda9c618431b205a`). The PNG was verified before conversion. The optimized asset retains the original aspect ratio and alpha; build and dev no longer contact the old repository. The new public site does not contain copies of private app media. Real app screenshots and approved professional photography are still needed for launch. Existing Stripe, Firebase and account controls are untouched. No live payments.
+
+Browser tests verify the logo loads, product concept appears and existing interactions continue working on desktop/mobile. Inspect screenshots to judge visual quality; do not equate test success with professional visual quality.
