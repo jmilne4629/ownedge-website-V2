@@ -75,3 +75,11 @@
 .form-error{border:1px solid #ca6f61;background:#271616;padding:12px;border-radius:5px}
 .early-access-form [aria-invalid=true]{outline:2px solid #ffb5a8;outline-offset:2px}
 @media(max-width:700px){.early-access-form{padding:18px;gap:12px}.early-access-form h3{font-size:23px}}
+
+/* Legal navigation is shared with the marketing footer. */
+.footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.footer-legal a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+.footer-legal a:hover,.footer-legal a:focus-visible{color:var(--accent)}
+.footer-company{border-top:1px solid var(--line);padding:16px 0 24px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.footer-company p{margin:0 0 6px}
+.footer-company p:last-child{margin-bottom:0}

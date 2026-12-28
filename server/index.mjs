@@ -4,11 +4,17 @@ import {initializeApp,applicationDefault} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 import {getFirestore} from 'firebase-admin/firestore';
 import {fileURLToPath} from 'node:url';
+import {existsSync} from 'node:fs';
 import {config,validUid} from './policy.mjs';
 import {billingService,BillingError} from './billing.mjs';
 import {createEarlyAccessRouter} from './early-access.mjs';
 import {setupEarlyAccess} from './early-access-store.mjs';
 
+const previewBuild=existsSync(fileURLToPath(new URL('../dist/.ownedge-preview-build',import.meta.url)));
+const host=process.env.HOST??'127.0.0.1';
+if(previewBuild&&(process.env.NODE_ENV==='production'||!['127.0.0.1','localhost','::1'].includes(host))){
+ throw new Error('Fictional legal identity preview build is local only. Build with confirmed public legal settings.');
+}
 const cfg=config(process.env);
 const app=express();
 app.disable('x-powered-by');
@@ -25,6 +31,7 @@ app.use((req,res,next)=>{
  const domain=cfg.enabled?' https://'+cfg.publicConfig.authDomain:'';
  res.set('Content-Security-Policy',"default-src 'self'; script-src 'self' https://apis.google.com"+domain+"; style-src 'self'; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com"+domain+"; frame-src https://accounts.google.com"+domain+"; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
  if(req.path.startsWith('/api/'))res.set('Cache-Control','no-store');
+ if(previewBuild)res.set('X-Robots-Tag','noindex, nofollow');
  next();
 });
 app.post('/api/stripe/webhook',express.raw({type:'application/json',limit:'256kb'}),async(req,res)=>{
@@ -65,12 +72,23 @@ app.post('/api/portal',requireAccount,async(req,res)=>{
 });
 app.get('/api/subscription',requireAccount,async(req,res)=>res.json(await billing.status(req.uid)));
 app.use('/api',(_req,res)=>res.sendStatus(404));
-app.use(express.static(fileURLToPath(new URL('../dist/',import.meta.url)),{index:'index.html',fallthrough:true}));
-app.use((_req,res)=>res.sendStatus(404));
+const dist=fileURLToPath(new URL('../dist/',import.meta.url));
+for(const route of ['privacy','terms','contact']){
+ app.get('/'+route,(_req,res)=>res.sendFile(route+'.html',{root:dist}));
+ app.get('/'+route+'.html',(_req,res)=>res.redirect(308,'/'+route));
+}
+app.get('/404.html',(_req,res)=>res.status(404).sendFile('404.html',{root:dist}));
+app.use(express.static(dist,{index:'index.html',fallthrough:true}));
+app.use((req,res)=>{
+ if((req.method==='GET'||req.method==='HEAD')&&req.accepts('html')){
+  return res.status(404).sendFile('404.html',{root:dist});
+ }
+ return res.sendStatus(404);
+});
 app.use((err,_req,res,_next)=>{
  if(err instanceof BillingError)return res.status(err.status).json({error:err.message});
  console.error('Request failed',err.name);
  res.status(500).json({error:'Unable to complete request. Please try again later.'});
 });
 const port=Number(process.env.PORT??8080);
-app.listen(port,process.env.HOST??'127.0.0.1',()=>console.log('OwnEdge site listening on port '+port+' | '+(cfg.enabled?'TEST BILLING':'MARKETING PREVIEW')));
+app.listen(port,host,()=>console.log('OwnEdge site listening on port '+port+' | '+(cfg.enabled?'TEST BILLING':'MARKETING PREVIEW')));

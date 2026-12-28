@@ -9,17 +9,20 @@ Use Node 22 (the CI version) and npm. From a fresh checkout:
 
     npm ci
     npm test
-    npm run build
+    npm run build -- --mode preview
     npm start
 
 Open http://127.0.0.1:8080. By default this is a marketing preview; account and billing
 are disabled and the entire Account section and navigation links remain hidden
 unless the server confirms test billing is enabled. No API keys or AI tokens are
-required to preview. The visual product interface is illustrative, not an app
+required to preview. The explicit preview build uses a fictional legal identity,
+sets noindex and is restricted to loopback/non-production. A public build fails
+unless confirmed legal settings are supplied; see [website legal pages](docs/WEBSITE_LEGAL.md). The visual product interface is illustrative, not an app
 screenshot. Early access sign-up defaults to an opening-soon message. See
 [Early access](docs/EARLY_ACCESS.md) for local memory preview and the future separate
 website-only Firestore project, private export and deletion tools. No live project
-exists as part of this task. The privacy link is completed in Task 5.
+exists as part of this task. The privacy, website terms and contact pages are available from the footer and
+through their direct URLs.
 
 The transparent, lossless WebP logo is included in `public/ownedge-logo.webp`.
 The build and development server do not download assets from the old website
@@ -53,6 +56,8 @@ Do not turn on production charging by removing safety checks.
 ## Release gate
 
 Review copy, brand, real app screenshots, legal terms and actual app capability.
+Confirm the legal operator, registered company disclosures, approved privacy
+wording, retention workflow and processor/hosting details before public launch.
 Before a later paid plan, agree its contents, price, renewal and tax terms. Implement and test the app's server-side entitlement consumer and compliant
 mobile purchase channels before enabling a paid plan. Complete end-to-end Stripe
 test-mode lifecycle and security review. Review dependency audit results. Verify
