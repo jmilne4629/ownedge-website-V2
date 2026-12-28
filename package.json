@@ -13,7 +13,8 @@
     "test": "node --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "early-access:export": "node scripts/export-early-access.mjs",
-    "early-access:delete": "node scripts/delete-early-access.mjs"
+    "early-access:delete": "node scripts/delete-early-access.mjs",
+    "early-access:purge": "node scripts/purge-early-access.mjs"
   },
   "dependencies": {
     "express": "^5.1.0",

@@ -48,7 +48,12 @@ export function createMemoryEarlyAccessStore(){
    return true;
   },
   async list(){return [...entries.values()].map(entry=>({...entry}));},
-  async deleteByEmail(email){entries.delete(entryId(email));}
+  async deleteByEmail(email){entries.delete(entryId(email));},
+  async deleteIfCreatedAt(email,createdAt){
+   const key=entryId(email);
+   if(entries.get(key)?.createdAt!==createdAt)return false;
+   return entries.delete(key);
+  }
  };
 }
 
@@ -94,7 +99,17 @@ export function createFirestoreEarlyAccessStore(db,options={}){
     return {email:entry.email,createdAt:entry.createdAt,consentVersion:entry.consentVersion,over16:true};
    }).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
   },
-  async deleteByEmail(email){await entries.doc(entryId(email)).delete();}
+  async deleteByEmail(email){await entries.doc(entryId(email)).delete();},
+  async deleteIfCreatedAt(email,createdAt){
+   const ref=entries.doc(entryId(email));
+   // Do not delete a newly re-created entry that replaced an expired record.
+   return db.runTransaction(async tx=>{
+    const snap=await tx.get(ref);
+    if(!snap.exists||snap.data()?.createdAt!==createdAt)return false;
+    tx.delete(ref);
+    return true;
+   });
+  }
  };
 }
 
