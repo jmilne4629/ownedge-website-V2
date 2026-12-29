@@ -1,6 +1,6 @@
 # Subscription contract (test mode)
 
-The free offer is a personalised training programme, not full app access. This is solely a legacy staging contract, not
+The free offer is a four-week personalised programme and one adjustment. The app decides that; this is solely a legacy staging contract, not
 a paid-plan announcement or a live checkout. The website hides all account
 controls until the server explicitly confirms test billing is enabled.
 

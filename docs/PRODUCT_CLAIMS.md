@@ -21,4 +21,4 @@ source, media, user information, or credentials are included in this repository.
 
 No claims are made about professional endorsement, injury prevention, medical
 benefits, guaranteed performance improvement, launch timing, future prices or
-unverified features. The founder clarified that the personalised training programme is the standard free offer, not a reward for joining the early access mailing list. Full app access is not included in that offer. Paid access terms remain undecided; explain them before players commit.
+unverified features. The founder confirmed the offer on 28 December 2026: each player gets a four-week programme made personally for them and can have it adjusted once, free; after that a subscription is needed to keep getting adjusted work. It is the standard offer, not an early access deal or a reward for joining the launch list. Do not publish a price until it is confirmed.

@@ -2,7 +2,7 @@
 export const EARLY_ACCESS_CONSENT_VERSION='2026-12-27.v1';
 export const EARLY_ACCESS_CONSENT_TEXT="I agree to receive emails about OwnEdge's launch.";
 export const EARLY_ACCESS_AGE_TEXT="I'm 16 or over";
-export const EARLY_ACCESS_SUCCESS="Thanks for joining the early access list.";
+export const EARLY_ACCESS_SUCCESS="Thanks for joining the launch list.";
 
 export function normalizeEmail(value){
  if(typeof value!=='string'||value.length>512)return null;

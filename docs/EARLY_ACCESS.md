@@ -1,4 +1,7 @@
-# Website early access
+# Website launch list
+
+The site calls this the launch list. `early-access` remains the name in code, settings
+and storage. It is only for launch emails; it gives no access and no offer.
 
 By default the list is disabled (including when billing is disabled). No real project
 has been created. The production setup is a separate, website-only Firebase project,

@@ -4,7 +4,7 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
  test('early access form and consent '+viewport.width,async({page})=>{
   await page.setViewportSize(viewport);
   await page.goto(memory+'/#early-access');
-  const form=page.getByRole('form',{name:'Join the early access list'});
+  const form=page.getByRole('form',{name:'Join the launch list'});
   await expect(form).toBeVisible();
   await page.evaluate(()=>document.fonts.ready);
   await page.locator('#early-access').scrollIntoViewIfNeeded();
@@ -28,7 +28,7 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   await page.getByLabel("I'm 16 or over").check();
   await page.getByLabel("I agree to receive emails about OwnEdge's launch.").check();
   await form.getByRole('button').click();
-  await expect(page.getByText('Thanks for joining the early access list.')).toBeVisible();
+  await expect(page.getByText('Thanks for joining the launch list.')).toBeVisible();
   await expect(form).toBeHidden();
   await expect(page.locator('#early-access-success')).toBeFocused();
  });
