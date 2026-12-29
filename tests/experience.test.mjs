@@ -28,14 +28,14 @@ test('staging checkout DOM contract retained and hidden until enabled',()=>{
 });
 test('football-first launch copy has no obsolete plan sales UI and links resolve',()=>{
  assert.match(html,/YOUR TRAINING\.<br><em>BUILT AROUND YOU\./);
- assert.match(html,/Get a free personalised training programme built around your position/);
+ assert.match(html,/Get a free four-week training programme made personally for you, built around your position/);
  assert.match(html,/<summary>What is free\?<\/summary>/);
- assert.match(html,/Your personalised training programme is free, whether or not you join the early access list\. Full app access is not included/);
+ assert.match(html,/four-week training programme made personally for them, and can have it adjusted once, for free\. You do not need to join the launch list/);
  assert.match(html,/<em>Get launch updates\.<\/em>/);
  const signup=html.match(/<section id="early-access"[^>]*>[\s\S]*?<\/section>/)?.[0]??'';
- assert.match(signup,/Join the early access list for emails about the launch/);
+ assert.match(signup,/Join the launch list and we will email you about the launch/);
  assert.doesNotMatch(signup,/free (?:personalised |training )?programme|free offer|free of charge/i);
- assert.match(html,/Your programme is free; full app access is separate\./);
+ assert.match(html,/After that, a subscription keeps your training adjusting to you\./);
  assert.doesNotMatch(html,/free at launch|free when it launches|OwnEdge (?:is|will be) free/i);
  assert.match(html,/Sign-up is opening soon\./);
  assert.doesNotMatch(html,/£|\bGBP\b|price-card|#pricing|coach-rate|data-plan|membership|free trial|EdgeAI/i);
@@ -45,9 +45,9 @@ test('football-first launch copy has no obsolete plan sales UI and links resolve
  }
  for(const [,href,text] of html.matchAll(/<a href="([^"]+)" class="btn[^"]*primary[^"]*">([^<]+)<\/a>/g)){
   assert.equal(href,'#early-access');
-  assert.equal(text,'Get early access');
+  assert.equal(text,'Get launch updates');
  }
- assert.equal((html.match(/<details>/g)??[]).length,5);
+ assert.equal((html.match(/<details>/g)??[]).length,6);
  for(const feature of ['team training','match days','EdgeWise','live weight suggestions','rest timers','fitness tests','recovery check-ins','Apple Health','Health Connect','not medical advice']){
   assert.ok(html.toLowerCase().includes(feature.toLowerCase()),feature);
  }

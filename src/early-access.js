@@ -74,7 +74,7 @@ form.addEventListener('submit',async event=>{
   submitting=false;
   form.removeAttribute('aria-busy');
   button.disabled=false;
-  button.textContent='Join the early access list';
+  button.textContent='Join the launch list';
  }
 });
 configure();

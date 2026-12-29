@@ -1,6 +1,6 @@
 # OwnEdge Website V2
 
-Football-first marketing preview. OwnEdge offers a free personalised training programme, not free full app access. The programme is the standard product offer, not an incentive for joining the separate early access mailing list. Paid access terms are undecided. No live sales or real charges enabled.
+Football-first marketing preview. Every player who joins OwnEdge gets a four-week training programme made personally for them and one adjustment to it, free. After that a subscription keeps their training adjusted. This is the standard offer, not an early access deal, and does not depend on joining the launch mailing list. The price is not published. No live sales or real charges enabled.
 Public product copy and generic integration contract only; do not commit credentials.
 
 ## Preview
@@ -18,8 +18,8 @@ unless the server confirms test billing is enabled. No API keys or AI tokens are
 required to preview. The explicit preview build uses a fictional legal identity,
 sets noindex and is restricted to loopback/non-production. A public build fails
 unless confirmed legal settings are supplied; see [website legal pages](docs/WEBSITE_LEGAL.md). The visual product interface is illustrative, not an app
-screenshot. Early access sign-up defaults to an opening-soon message. See
-[Early access](docs/EARLY_ACCESS.md) for local memory preview and the future separate
+screenshot. Launch list sign-up (called `early-access` in the code) defaults to an opening-soon message. See
+[Launch list](docs/EARLY_ACCESS.md) for local memory preview and the future separate
 website-only Firestore project, private export and deletion tools. No live project
 exists as part of this task. The privacy, website terms and contact pages are available from the footer and
 through their direct URLs.

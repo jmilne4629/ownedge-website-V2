@@ -43,7 +43,7 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
 
 test('sign-up privacy notice opens with billing off; API misses stay 404',async({page,request})=>{
  await page.goto('http://127.0.0.1:8081/#early-access');
- const form=page.getByRole('form',{name:'Join the early access list'});
+ const form=page.getByRole('form',{name:'Join the launch list'});
  await expect(form).toBeVisible();
  await form.getByRole('link',{name:'Privacy notice'}).click();
  await expect(page.getByRole('heading',{name:'Privacy notice',level:1})).toBeVisible();

@@ -35,7 +35,7 @@ public display before launch. Run the preview and tests with fictional settings.
 
 Express serves /privacy, /terms, and /contact directly and a true 404 page
 for missing website routes. The existing API routes, billing-off default and
-early access form are preserved.
+launch list form are preserved.
 
 ## Before publication
 
