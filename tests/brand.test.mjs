@@ -23,7 +23,7 @@ test('the vendored, transparent OwnEdge logo is sharp and under 100 KB',()=>{
  assert.equal(((header>>>14)&0x3fff)+1,512);
  assert.equal((header>>>28)&1,1,'Logo must retain alpha transparency');
  const html=read('index.html');
- assert.equal((html.match(/src="\/ownedge-logo\.webp"/g)??[]).length,4);
+ assert.equal((html.match(/src="\/ownedge-logo\.webp"/g)??[]).length,3);
  assert.doesNotMatch(html,/ownedge-logo\.png|raw\.githubusercontent\.com/);
  const {scripts}=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
  assert.equal(scripts.dev,'vite');

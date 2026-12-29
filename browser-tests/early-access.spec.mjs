@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-const memory='http://127.0.0.1:8081';
+const memory=`http://127.0.0.1:${process.env.PLAYWRIGHT_MEMORY_PORT||'8081'}`;
 for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
  test('early access form and consent '+viewport.width,async({page})=>{
   await page.setViewportSize(viewport);

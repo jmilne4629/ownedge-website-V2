@@ -7,7 +7,7 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   await page.evaluate(()=>document.fonts.ready);
   await expect(page.locator('.official-brand img').first()).toBeVisible();
   const logos=page.locator('img[src="/ownedge-logo.webp"]');
-  await expect(logos).toHaveCount(4);
+  await expect(logos).toHaveCount(3);
   for(const logo of await logos.all()){
    await expect.poll(()=>logo.evaluate(img=>img.complete&&img.naturalWidth===512&&img.naturalHeight===512)).toBe(true);
   }

@@ -11,6 +11,7 @@
 <script type="module" src="/src/early-access.js"></script>
 <link rel="stylesheet" href="/src/performance.css">
 <link rel="stylesheet" href="/src/proof.css">
+<link rel="stylesheet" href="/src/screenshots.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,19 +27,16 @@
   <p class="hero-footnote">Your programme is free; full app access is separate.</p>
   <div class="buttons"><a href="#early-access" class="btn primary">Get early access</a><a href="#experience" class="btn glow-button">Try a sample week</a></div>
  </div>
- <div class="product-proof" aria-label="Illustrative product views of the OwnEdge training planner and EdgeWise guidance">
- <div class="proof-light" aria-hidden="true"></div>
- <div class="proof-shell">
-   <div class="proof-top"><span class="proof-brand"><img class="real-brand" src="/ownedge-logo.webp" alt="OwnEdge"></span><span class="proof-pill">PRODUCT CONCEPT</span></div>
-   <div class="proof-content">
-     <div class="proof-heading"><div><p class="eyebrow">MATCH WEEK / EXAMPLE</p><h2>Your week.<br>With purpose.</h2></div><div class="proof-week"><span>MON GYM</span><span>THU TEAM</span><span>SAT MATCH</span></div></div>
-     <div class="proof-session"><div class="proof-session-top"><span class="proof-gold">NEXT SESSION</span><span>STRENGTH</span></div><h3>Lower body strength</h3><p>Early-week gym session</p><div class="proof-exercise"><span class="exercise-icon" aria-hidden="true">01</span><div><b>Squat pattern</b><small>Primary movement</small></div><span>MAIN</span></div><div class="proof-exercise"><span class="exercise-icon" aria-hidden="true">02</span><div><b>Hip hinge</b><small>Accessory movement</small></div><span>SUPPORT</span></div></div>
-     <div class="proof-bottom"><span>PLAN</span><span>TRAIN</span><span>PROGRESS</span></div>
-   </div>
+ <div class="product-proof real-product-proof">
+  <div class="proof-light" aria-hidden="true"></div>
+  <figure class="hero-app-capture">
+    <picture class="app-picture">
+      <source type="image/webp" srcset="/screenshots/home-match-week-390.webp 390w, /screenshots/home-match-week-780.webp 780w, /screenshots/home-match-week-1170.webp 1170w" sizes="(max-width: 1000px) 260px, 300px">
+      <img src="/screenshots/home-match-week-780.png" width="1170" height="2532" alt="OwnEdge Home showing Alex’s match week, today’s lower-body session and recovery check-in." loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+    <figcaption>OwnEdge app · Match week <span>Fictional player data</span></figcaption>
+  </figure>
  </div>
- <div class="proof-coach"><div class="proof-coach-title"><span class="edge-symbol" aria-hidden="true">✳</span><div><strong>EdgeWise</strong><small>COACHING GUIDANCE / EXAMPLE</small></div></div><div class="proof-question">Why is this session in my plan?</div><p>An early-week strength session can fit around later team training and your next match. Your actual plan depends on your context.</p><a href="#experience">Explore the example</a></div>
- <p class="proof-caption">Illustrative product concept. Not an actual app screenshot.</p>
-</div>
 <div class="hero-index" aria-hidden="true"><span>01 / THE EDGE</span><i></i><span>SCROLL TO EXPLORE ↓</span></div>
 </div>
 </section>
@@ -56,12 +54,24 @@
     </div>
   </div>
 </section>
-<section id="product" class="wrap section journey"><div class="section-intro"><p class="eyebrow">02 / THE PERFORMANCE LOOP</p><h2>PROGRESS IS A PROCESS.<br><em>OWN EVERY STEP.</em></h2><p>From the gym to match day, keep your individual training, coaching guidance and progress in one place.</p></div>
+<section id="product" class="wrap section journey"><div class="section-intro"><p class="eyebrow">02 / THE PERFORMANCE LOOP</p><h2>PROGRESS IS A PROCESS.<br><em>OWN EVERY STEP.</em></h2><p>From the gym to match day, keep your individual training, coaching guidance and progress in one place.</p><p class="capture-note">Real app screens with fictional player data. The EdgeWise conversation uses a pre-written example reply.</p></div>
 <div class="journey-grid">
- <article class="journey-plan"><div class="journey-number">01 / PLAN</div><h3>Build around<br>your life.</h3><p>Build your plan around your position, goals, matches and team training.</p><div class="plan-art" aria-hidden="true"><span>WEEKLY STRUCTURE</span><div class="plan-line"><b>MON</b><i></i><small>GYM</small></div><div class="plan-line"><b>TUE</b><i></i><small>TEAM</small></div><div class="plan-line"><b>WED</b><i></i><small>TRAIN</small></div><div class="plan-line"><b>THU</b><i></i><small>TEAM</small></div><div class="plan-line"><b>FRI</b><i></i><small>RECOVER</small></div><div class="plan-line"><b>SAT</b><i></i><small>MATCH</small></div></div></article>
- <article class="journey-train"><div class="journey-number">02 / EXECUTE</div><h3>Make the<br>work count.</h3><p>Follow guided workouts with rest timers, log sets and get live weight suggestions where appropriate.</p><div class="rep-art" aria-hidden="true"><div class="rep-rings"><span>TRAIN</span><i></i><b></b></div><div class="rep-label">SESSION / EXAMPLE</div></div></article>
- <article class="journey-learn"><div class="journey-number">03 / UNDERSTAND</div><div><h3>Don't just follow.<br>Understand.</h3><p>Chat with EdgeWise, your AI training coach. Ask why a session is in your plan or discuss your training questions.</p></div><div class="thought-art" aria-hidden="true"><span>✳ EdgeWise</span><p>What is the purpose of this session?</p><i></i><i></i><i></i><small>ILLUSTRATIVE INTERFACE</small></div></article>
- <article class="journey-progress"><div class="journey-number">04 / TRACK &amp; RECOVER</div><h3>Know where<br>you stand.</h3><p>Record fitness tests and recovery check-ins. With permission on supported devices, read data from Apple Health or Health Connect.</p><div class="progress-list"><span>Fitness tests <small>Sprint &amp; jump</small></span><span>Recovery check-in <small>Sleep, energy, soreness</small></span><span>Health data <small>Optional connection</small></span></div></article>
+ <article class="journey-plan"><div class="journey-number">01 / PLAN</div><h3>Build around<br>your life.</h3><p>Build your plan around your position, goals, matches and team training.</p><figure class="journey-app-capture"><picture class="app-picture">
+      <source type="image/webp" srcset="/screenshots/weekly-planner-390.webp 390w, /screenshots/weekly-planner-780.webp 780w, /screenshots/weekly-planner-1170.webp 1170w" sizes="(max-width: 700px) 260px, 250px">
+      <img src="/screenshots/weekly-planner-780.png" width="1170" height="2532" alt="OwnEdge weekly planner with all seven days and Tuesday-to-Sunday training, match and recovery entries." loading="lazy" decoding="async">
+    </picture><figcaption>Plan around football</figcaption></figure></article>
+ <article class="journey-train"><div class="journey-number">02 / EXECUTE</div><h3>Make the<br>work count.</h3><p>Follow guided workouts with rest timers, log sets and get live weight suggestions where appropriate.</p><figure class="journey-app-capture"><picture class="app-picture">
+      <source type="image/webp" srcset="/screenshots/guided-workout-390.webp 390w, /screenshots/guided-workout-780.webp 780w, /screenshots/guided-workout-1170.webp 1170w" sizes="(max-width: 700px) 260px, 250px">
+      <img src="/screenshots/guided-workout-780.png" width="1170" height="2532" alt="OwnEdge guided squat workout with movement illustrations, a logged 70 kg set and the next set ready." loading="lazy" decoding="async">
+    </picture><figcaption>Follow your session</figcaption></figure></article>
+ <article class="journey-learn"><div class="journey-number">03 / UNDERSTAND</div><div><h3>Don't just follow.<br>Understand.</h3><p>Chat with EdgeWise, your AI training coach. Ask why a session is in your plan or discuss your training questions.</p></div><figure class="journey-app-capture"><picture class="app-picture">
+      <source type="image/webp" srcset="/screenshots/edgewise-coaching-390.webp 390w, /screenshots/edgewise-coaching-780.webp 780w, /screenshots/edgewise-coaching-1170.webp 1170w" sizes="(max-width: 700px) 260px, 250px">
+      <img src="/screenshots/edgewise-coaching-780.png" width="1170" height="2532" alt="EdgeWise conversation about gym work and recovery before a Saturday match, with a pre-written example reply." loading="lazy" decoding="async">
+    </picture><figcaption>Ask EdgeWise</figcaption></figure></article>
+ <article class="journey-progress"><div class="journey-number">04 / TRACK &amp; RECOVER</div><h3>Know where<br>you stand.</h3><p>Record fitness tests and recovery check-ins. With permission on supported devices, read data from Apple Health or Health Connect.</p><figure class="journey-app-capture"><picture class="app-picture">
+      <source type="image/webp" srcset="/screenshots/progress-dashboard-390.webp 390w, /screenshots/progress-dashboard-780.webp 780w, /screenshots/progress-dashboard-1170.webp 1170w" sizes="(max-width: 700px) 260px, 250px">
+      <img src="/screenshots/progress-dashboard-780.png" width="1170" height="2532" alt="OwnEdge Progress showing five fictional 10-metre sprint results improving from 1.98 to 1.89 seconds." loading="lazy" decoding="async">
+    </picture><figcaption>See your progress</figcaption></figure></article>
 </div></section>
 <section id="compare" class="contrast"><div class="wrap section"><div class="section-intro"><p class="eyebrow">03 / A BETTER WAY TO PLAN</p><h2>Choose the support<br>that fits your game.</h2><p>OwnEdge supports your individual training alongside your team and qualified coaches. Different approaches suit different players.</p></div><p class="compare-hint">Scroll across to compare all approaches.</p><div class="compare-scroll" role="region" aria-label="Training approaches comparison" tabindex="0"><table><caption>Typical approaches compared. Individual apps, programmes and coaches vary.</caption><thead><tr><th scope="col">What matters</th><th scope="col" class="own">OwnEdge</th><th scope="col">Personal coach</th><th scope="col">Static plan</th><th scope="col">Basic workout logger</th></tr></thead><tbody>
 <tr><th scope="row">Training structure</th><td class="own">Plans based on position and goals</td><td>Individual coaching</td><td>Pre-written routine</td><td>Usually self-directed</td></tr>
